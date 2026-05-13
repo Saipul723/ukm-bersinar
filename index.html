@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UKM Bersinar UNMUH Babel</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f4fff7;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      width: 100%;
+      background: linear-gradient(90deg, #0f399b, #170481);
+      padding: 15px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    nav h1 {
+      color: white;
+      font-size: 28px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: yellow;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero-content h2 {
+      font-size: 65px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content span {
+      color: #e6e8f0;
+    }
+
+    .hero-content p {
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      background: #071d8a;
+      color: rgb(253, 247, 247);
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: yellow;
+      transform: scale(1.05);
+    }
+
+    /* Section */
+    section {
+      padding: 100px 8%;
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .title h2 {
+      font-size: 42px;
+      color: #091b5e;
+      margin-bottom: 10px;
+    }
+
+    .title p {
+      color: #666;
+      font-size: 18px;
+    }
+
+    /* About */
+    .about {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .about img {
+      width: 500px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text h3 {
+      font-size: 35px;
+      margin-bottom: 20px;
+      color: #0f2d9b;
+    }
+
+    .about-text p {
+      line-height: 1.8;
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    /* Cards */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      background: linear-gradient(135deg, #086ca9, #2e7dd2);
+      color: white;
+    }
+
+    .card h3 {
+      margin: 15px 0;
+      font-size: 25px;
+    }
+
+    .card p {
+      line-height: 1.6;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: 0.4s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Contact */
+    .contact {
+      background: linear-gradient(135deg, #0f0f9b, #383bef);
+      border-radius: 30px;
+      color: white;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 45px;
+      margin-bottom: 20px;
+    }
+
+    .contact p {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .contact form {
+      max-width: 600px;
+      margin: auto;
+      margin-top: 30px;
+    }
+
+    .contact input,
+    .contact textarea {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 15px;
+      outline: none;
+    }
+
+    .contact button {
+      padding: 15px 40px;
+      border: none;
+      background: yellow;
+      color: black;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact button:hover {
+      transform: scale(1.05);
+      background: white;
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    footer p {
+      margin-top: 10px;
+      color: #bbb;
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-content h2 {
+        font-size: 42px;
+      }
+
+      .hero-content p {
+        font-size: 18px;
+      }
+
+      .about img {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>BERSINAR UNMUH BABEL</h1>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#gallery">Galeri</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h2>UKM <span>BERSINAR</span><br>UNMUH BABEL</h2>
+
+      <p>
+        Bersama membangun generasi mahasiswa yang sehat,
+        aktif, kreatif, dan bebas narkoba.
+      </p>
+
+      <a href="#about" class="btn">Tentang Kami</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="title">
+      <h2>Tentang UKM</h2>
+      <p>Organisasi mahasiswa aktif dan inspiratif</p>
+    </div>
+
+    <div class="about">
+      <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1200&auto=format&fit=crop" alt="about">
+
+      <div class="about-text">
+        <h3>UKM Bersinar UNMUH Babel</h3>
+
+        <p>
+          UKM Bersinar merupakan Unit Kegiatan Mahasiswa Universitas Muhammadiyah Bangka Belitung yang bergerak di bidang edukasi, sosial, dan pengembangan karakter mahasiswa.
+        </p>
+
+        <p>
+          Kami hadir sebagai wadah mahasiswa untuk berkarya, berorganisasi, serta memberikan dampak positif bagi masyarakat.
+        </p>
+
+        <a href="#program" class="btn">Lihat Program</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program -->
+  <section id="program">
+    <div class="title">
+      <h2>Program Kerja</h2>
+      <p>Kegiatan positif dan bermanfaat</p>
+    </div>
+
+    <div class="card-container">
+      <div class="card">
+        <h3>🌟 Edukasi</h3>
+        <p>Penyuluhan dan edukasi hidup sehat serta bahaya narkoba.</p>
+      </div>
+
+      <div class="card">
+        <h3>🤝 Sosial</h3>
+        <p>Kegiatan berbagi, bakti sosial, dan aksi kemanusiaan.</p>
+      </div>
+
+      <div class="card">
+        <h3>🎓 Seminar</h3>
+        <p>Webinar dan seminar bersama narasumber inspiratif.</p>
+      </div>
+
+      <div class="card">
+        <h3>🚀 Pengembangan</h3>
+        <p>Pelatihan kepemimpinan dan pengembangan karakter mahasiswa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="title">
+      <h2>Galeri Kegiatan</h2>
+      <p>Dokumentasi kegiatan UKM Bersinar</p>
+    </div>
+
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754?q=80&w=1200&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1200&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=1200&auto=format&fit=crop">
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="contact">
+      <h2>Hubungi Kami</h2>
+
+      <p>📍 Universitas Muhammadiyah Bangka Belitung</p>
+      <p> Instagram: @bersinar.unmuh.babel</p>
+      <p> No Heandphone: +62 838 0058 7338</p>
+
+      <form>
+        <input type="text" placeholder="Nama Lengkap">
+        <input type="email" placeholder="Email">
+        <textarea rows="5" placeholder="Pesan"></textarea>
+
+        <button type="submit">Kirim Pesan</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <h2>UKM Bersinar UNMUH Babel</h2>
+    <p>© 2026 All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
